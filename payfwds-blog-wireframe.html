@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PayFWDs · Blog Template</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────────────────────── */
+:root {
+  --navy:#1b3a6b; --teal:#4db6ac; --teal-lt:#e0f5f3;
+  --white:#fff; --off:#f5f7fa; --border:#dde3ed;
+  --ink:#1a1a2e; --ink2:#3d4966; --muted:#7a86a1;
+  --amber:#d97706; --amber-lt:#fffbeb;
+  --green:#16a34a; --green-lt:#f0fdf4;
+
+  /* theme slots */
+  --bg:var(--off); --surface:var(--white);
+  --bd:var(--border); --h:var(--navy);
+  --acc:var(--teal); --acc-lt:var(--teal-lt);
+  --txt:var(--ink); --txt2:var(--ink2); --txm:var(--muted);
+  --dark:var(--navy); --dark-acc:var(--teal);
+  --uniq-bg:var(--amber-lt); --uniq-bd:var(--amber);
+}
+body.bw-content, body.instructions {
+  --bg:#f0f0f0; --surface:#fff;
+  --bd:#ccc; --h:#111;
+  --acc:#333; --acc-lt:#eee;
+  --txt:#111; --txt2:#333; --txm:#888;
+  --dark:#111; --dark-acc:#fff;
+  --uniq-bg:#f4f4f4; --uniq-bd:#555;
+}
+
+/* ─── RESET ──────────────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);font-size:15px;line-height:1.65;transition:background .25s,color .25s}
+
+/* ─── TOGGLE BAR ─────────────────────────────────────── */
+.tbar{
+  position:sticky;top:0;z-index:300;
+  background:#151515;border-bottom:2px solid #2a2a2a;
+  padding:9px 20px;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.tbar-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#555}
+.tbar-btns{display:flex;gap:6px;align-items:center}
+.tbtn{
+  padding:5px 14px;border-radius:99px;border:1.5px solid #333;
+  background:transparent;color:#666;font-size:11.5px;font-weight:700;
+  font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .2s;
+  white-space:nowrap;
+}
+.tbtn.on{background:var(--teal);border-color:var(--teal);color:#fff}
+body.bw-content .tbtn.on,body.instructions .tbtn.on{background:#fff;border-color:#fff;color:#111}
+.tbar-note{font-size:10.5px;color:#444;font-style:italic}
+
+/* ─── ANNOTATION ELEMENTS (instructions mode only) ───── */
+.ann-label{
+  display:flex;align-items:center;gap:7px;
+  background:#dbeafe;border-bottom:1px solid #93c5fd;
+  padding:5px 14px;font-size:10px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.1em;color:#1e40af;
+}
+body.branded .ann-label,body.bw-content .ann-label{display:none}
+.ann-num{
+  width:18px;height:18px;border-radius:50%;
+  background:#3b82f6;color:#fff;font-size:8px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.ann-note{
+  background:#fffbeb;border-left:3px solid #f59e0b;
+  padding:9px 14px;font-size:11.5px;color:#78350f;font-style:italic;
+}
+body.branded .ann-note,body.bw-content .ann-note{display:none}
+.ann-note strong{font-style:normal;color:#92400e}
+
+/* placeholder blocks shown only in instructions mode */
+.placeholder-block{
+  background:#f8faff;border:2px dashed #93c5fd;
+  border-radius:8px;padding:16px 20px;margin:0;
+  display:none;
+}
+body.instructions .placeholder-block{display:block}
+.ph-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:#3b82f6;margin-bottom:6px}
+.ph-line{height:10px;border-radius:3px;background:#dbeafe;margin-bottom:6px}
+.ph-line.w100{width:100%}.ph-line.w80{width:80%}.ph-line.w60{width:60%}.ph-line.w40{width:40%}
+
+/* real content hidden in instructions mode */
+body.instructions .real-content{display:none}
+body.branded .real-content,body.bw-content .real-content{display:block}
+/* for flex real-content */
+body.branded .real-content-flex,body.bw-content .real-content-flex{display:flex}
+body.instructions .real-content-flex{display:none}
+
+/* ─── SITE NAV ────────────────────────────────────────── */
+.site-nav{
+  background:var(--dark);padding:0 40px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background .25s;
+}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-mark{
+  width:34px;height:34px;border-radius:6px;
+  background:var(--dark-acc);color:var(--dark);
+  font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;
+}
+body.branded .nav-mark{color:var(--navy)}
+body.instructions .nav-mark,body.bw-content .nav-mark{color:#fff}
+.nav-name{font-size:17px;font-weight:800;color:#fff;letter-spacing:-.01em}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a{font-size:13px;font-weight:600;color:rgba(255,255,255,.6);text-decoration:none}
+.nav-cta{
+  background:var(--dark-acc)!important;color:var(--dark)!important;
+  padding:7px 18px;border-radius:6px;font-weight:800!important;
+}
+body.branded .nav-cta{color:var(--navy)!important}
+body.instructions .nav-cta,body.bw-content .nav-cta{color:#000!important}
+
+/* ─── POST HERO ───────────────────────────────────────── */
+.post-hero{background:var(--dark);padding:44px 40px 48px;transition:background .25s}
+.hero-inner{max-width:780px;margin:0 auto;width:100%}
+.breadcrumb{font-size:12px;color:rgba(255,255,255,.35);margin-bottom:14px}
+.breadcrumb span{color:rgba(255,255,255,.55)}
+.post-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ptag{
+  background:rgba(255,255,255,.1);color:var(--dark-acc);
+  font-size:10.5px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.07em;padding:3px 10px;border-radius:99px;
+}
+.post-title{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(22px,3.5vw,36px);color:#fff;
+  line-height:1.18;margin-bottom:12px;
+}
+.post-title em{color:var(--dark-acc);font-style:italic}
+.post-deck{font-size:14.5px;color:rgba(255,255,255,.62);max-width:640px;line-height:1.65;margin-bottom:22px}
+.post-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.author-row{display:flex;align-items:center;gap:10px}
+.avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--dark-acc);color:var(--dark);
+  font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+body.branded .avatar{color:var(--navy)}
+.author-name{font-size:13px;font-weight:700;color:#fff}
+.author-role{font-size:11px;color:rgba(255,255,255,.45)}
+.post-date{font-size:12px;color:rgba(255,255,255,.35);display:flex;gap:10px}
+
+/* placeholder hero (instructions only) */
+.hero-ph{display:none}
+body.instructions .hero-ph{display:block}
+body.instructions .hero-real{display:none}
+.hp-tag{display:inline-block;height:20px;width:60px;background:rgba(255,255,255,.15);border-radius:99px;margin-right:6px}
+.hp-title{height:14px;background:rgba(255,255,255,.2);border-radius:4px;margin-bottom:8px}
+.hp-title.wide{width:85%}.hp-title.med{width:65%}
+.hp-deck{height:10px;background:rgba(255,255,255,.12);border-radius:3px;margin-bottom:5px}
+.hp-deck.w90{width:90%}.hp-deck.w70{width:70%}
+
+/* ─── LAYOUT ──────────────────────────────────────────── */
+.layout{
+  max-width:1100px;margin:0 auto;
+  padding:36px 24px 60px;
+  display:grid;grid-template-columns:1fr 272px;
+  gap:28px;align-items:start;
+}
+.col-main{min-width:0;order:0}
+.col-side{position:sticky;top:52px;order:1;display:flex;flex-direction:column;gap:14px}
+
+/* ─── BLOCK SHELL ─────────────────────────────────────── */
+.block{
+  background:var(--surface);border-radius:10px;
+  border:1px solid var(--bd);margin-bottom:14px;
+  overflow:hidden;transition:background .25s,border-color .25s;
+}
+.blk-bar{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 18px;background:var(--acc-lt);
+  border-bottom:1px solid var(--bd);
+}
+.blk-bar span{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--acc)}
+.blk-num{
+  width:19px;height:19px;border-radius:50%;
+  background:var(--acc);color:#fff;font-size:8.5px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.blk-body{padding:20px 22px}
+
+/* ─── CONTENT TYPES ───────────────────────────────────── */
+.lede{
+  font-size:15.5px;font-weight:700;color:var(--h);
+  border-left:4px solid var(--acc);padding-left:15px;
+  line-height:1.5;margin-bottom:13px;
+}
+.body-p{font-size:13.5px;color:var(--txt2);line-height:1.7;margin-bottom:10px}
+.body-p:last-child{margin-bottom:0}
+
+/* Quote */
+.qblock{background:var(--dark)!important;border-color:transparent!important}
+.qinner{padding:26px 26px 22px}
+.qmark{font-size:56px;line-height:.8;color:var(--dark-acc);font-family:'DM Serif Display',serif;display:block;margin-bottom:6px}
+.qtext{font-family:'DM Serif Display',serif;font-style:italic;font-size:18px;color:#fff;line-height:1.5;margin-bottom:14px}
+.qattr{display:flex;align-items:center;gap:12px}
+.qavatar{width:38px;height:38px;border-radius:50%;background:var(--dark-acc);opacity:.3;flex-shrink:0}
+.qname{font-size:13px;font-weight:700;color:#fff}
+.qrole{font-size:11px;color:rgba(255,255,255,.4)}
+.qph{font-size:10px;color:var(--dark-acc);opacity:.55;margin-top:3px;font-style:italic;display:none}
+body.instructions .qph{display:block}
+
+/* Intent questions */
+.intent-list{padding:18px 20px;display:flex;flex-direction:column;gap:9px}
+.intent-item{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;background:var(--bg);border-radius:7px;border:1px solid var(--bd)}
+.int-icon{width:26px;height:26px;border-radius:5px;background:var(--acc-lt);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:1px}
+.int-q{font-size:13px;font-weight:700;color:var(--h);margin-bottom:2px}
+.int-why{font-size:11px;color:var(--txm)}
+body.branded .int-why,body.bw-content .int-why{display:none}
+
+/* Data table */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:18px 20px}
+.data-tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:480px}
+.data-tbl th{background:var(--h);color:#fff;padding:8px 12px;text-align:left;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.data-tbl td{padding:8px 12px;border-bottom:1px solid var(--bd);color:var(--txt2);vertical-align:middle}
+.data-tbl tr:last-child td{border-bottom:none}
+.data-tbl tr:nth-child(even) td{background:var(--acc-lt)}
+.data-tbl .dh{font-weight:700;color:var(--h)}
+.schema-tag{display:inline-block;padding:2px 7px;background:var(--green-lt);color:var(--green);border:1px solid var(--green);border-radius:4px;font-size:10px;font-weight:700;font-family:monospace;margin-top:8px;display:none}
+body.instructions .schema-tag{display:inline-block}
+
+/* Unique/proprietary */
+.ublock{background:var(--uniq-bg)!important;border-color:var(--uniq-bd)!important;border-left-width:3px!important}
+.ublock .blk-bar{background:var(--uniq-bg);border-bottom-color:var(--uniq-bd)}
+.ublock .blk-bar span{color:var(--amber)}
+body.instructions .ublock .blk-bar span{color:#555}
+.ucontent{padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.ucallout{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.55);border-radius:7px;border:1px solid rgba(0,0,0,.06);padding:13px 15px}
+.uicon{font-size:18px;flex-shrink:0;margin-top:2px}
+.u-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--amber);margin-bottom:3px}
+body.bw-content .u-label,body.instructions .u-label{color:#666}
+.u-text{font-size:13px;color:var(--txt2);line-height:1.6}
+.u-ph{font-size:10.5px;color:var(--txm);font-style:italic;margin-top:3px;display:none}
+body.instructions .u-ph{display:block}
+
+/* CTA */
+.ctablock{background:var(--dark)!important;border-color:transparent!important}
+.ctainner{padding:28px 24px;text-align:center}
+.cta-eye{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--dark-acc);margin-bottom:9px}
+.cta-h{font-family:'DM Serif Display',serif;font-size:21px;color:#fff;margin-bottom:7px;line-height:1.25}
+.cta-h em{color:var(--dark-acc);font-style:italic}
+.cta-p{font-size:13px;color:rgba(255,255,255,.58);margin-bottom:18px;max-width:420px;margin-left:auto;margin-right:auto}
+.cta-btns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.btn-p{background:var(--dark-acc);color:var(--dark);padding:11px 26px;border-radius:6px;font-size:13.5px;font-weight:800;font-family:'DM Sans',sans-serif;border:none;cursor:pointer;text-decoration:none;display:inline-block}
+body.branded .btn-p{color:var(--navy)}
+.btn-s{background:transparent;color:rgba(255,255,255,.65);padding:11px 26px;border-radius:6px;font-size:13.5px;font-weight:700;font-family:'DM Sans',sans-serif;border:1.5px solid rgba(255,255,255,.2);cursor:pointer;text-decoration:none;display:inline-block}
+.cta-fine{font-size:11px;color:rgba(255,255,255,.28);margin-top:12px}
+
+/* FAQ */
+.faq-list{padding:16px 20px;display:flex;flex-direction:column;gap:7px}
+.faq-row{border:1.5px solid var(--bd);border-radius:7px;overflow:hidden}
+.faq-btn{width:100%;background:var(--surface);border:none;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:700;color:var(--h);text-align:left;transition:background .15s}
+.faq-btn:hover{background:var(--acc-lt)}
+.faq-btn.open{background:var(--h);color:#fff}
+.faq-arrow{font-size:13px;transition:transform .25s;flex-shrink:0;margin-left:8px}
+.faq-btn.open .faq-arrow{transform:rotate(180deg);color:var(--dark-acc)}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s;background:var(--bg);font-size:13px;color:var(--txt2);line-height:1.65}
+.faq-ans.open{max-height:220px;padding:13px 16px}
+.schema-note{margin-top:10px;padding:9px 13px;background:var(--green-lt);border:1px dashed var(--green);border-radius:5px;font-size:11px;color:var(--green);font-family:monospace;display:none}
+body.instructions .schema-note{display:block}
+body.instructions .schema-tag{display:inline-block}
+
+/* Author block */
+.author-block{display:flex;gap:15px;align-items:flex-start;margin-bottom:15px}
+.author-pic{width:50px;height:50px;border-radius:50%;background:var(--acc-lt);border:2px solid var(--acc);flex-shrink:0}
+.author-n{font-size:14px;font-weight:800;color:var(--h)}
+.author-t{font-size:11.5px;color:var(--txm);margin-bottom:5px}
+.author-bio{font-size:12.5px;color:var(--txt2);line-height:1.55}
+.links-head{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--txm);margin-bottom:7px}
+.int-link{font-size:13px;color:var(--acc);font-weight:600;display:block;margin-bottom:5px}
+
+/* ─── SIDEBAR ─────────────────────────────────────────── */
+.toc-card{background:var(--surface);border:1px solid var(--bd);border-radius:10px;overflow:hidden;transition:background .25s}
+.toc-head{background:var(--h);padding:11px 16px;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:#fff}
+.toc-ul{padding:12px 16px;list-style:none;display:flex;flex-direction:column;gap:7px}
+.toc-ul li{font-size:12.5px}
+.toc-ul a{text-decoration:none;color:var(--txt2);display:flex;align-items:center;gap:7px;font-weight:600}
+.toc-ul a:hover{color:var(--acc)}
+.toc-n{width:19px;height:19px;border-radius:50%;background:var(--acc-lt);color:var(--acc);font-size:9px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+.side-cta{background:var(--dark);border-radius:10px;padding:18px 16px}
+.sc-eye{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--dark-acc);margin-bottom:5px}
+.sc-h{font-size:15px;font-weight:800;color:#fff;margin-bottom:6px;line-height:1.3}
+.sc-p{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:13px}
+.sc-btn{display:block;width:100%;text-align:center;background:var(--dark-acc);color:var(--dark);padding:9px 0;border-radius:6px;font-size:13px;font-weight:800;text-decoration:none;font-family:'DM Sans',sans-serif}
+body.branded .sc-btn{color:var(--navy)}
+
+.side-rev{background:var(--surface);border:1px solid var(--bd);border-radius:10px;padding:15px 16px;transition:background .25s}
+.sr-head{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--txm);margin-bottom:8px}
+.sr-pic{width:42px;height:42px;border-radius:50%;background:var(--acc-lt);border:2px solid var(--acc);margin-bottom:7px}
+.sr-name{font-size:14px;font-weight:800;color:var(--h)}
+.sr-role{font-size:11px;color:var(--txm);margin-bottom:6px;line-height:1.4}
+.sr-cred{font-size:11px;color:var(--txm);font-style:italic}
+
+/* ─── FOOTER ──────────────────────────────────────────── */
+.site-foot{background:var(--dark);padding:24px 40px;display:flex;justify-content:space-between;align-items:center;transition:background .25s;flex-wrap:wrap;gap:10px}
+.foot-brand{font-size:14px;font-weight:800;color:#fff}
+.foot-meta{font-size:12px;color:rgba(255,255,255,.4)}
+.foot-links{display:flex;gap:18px}
+.foot-links a{font-size:12px;color:rgba(255,255,255,.4);text-decoration:none}
+
+/* ─── RESPONSIVE ──────────────────────────────────────── */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;padding:20px 14px 40px;gap:0}
+  .col-side{position:static;order:-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .side-rev{display:none}
+}
+@media(max-width:600px){
+  .tbar{padding:8px 12px}
+  .tbar-title,.tbar-note{display:none}
+  .tbar-btns{width:100%;justify-content:center}
+  .tbtn{padding:5px 11px;font-size:11px}
+  .site-nav{padding:0 14px;height:52px}
+  .nav-links{display:none}
+  .post-hero{padding:26px 14px 30px}
+  .post-title{font-size:21px}
+  .layout{padding:14px 10px 32px}
+  .col-side{grid-template-columns:1fr}
+  .side-cta{display:none}
+  .blk-body,.qinner,.ctainner,.ucontent{padding:15px}
+  .intent-list,.faq-list{padding:12px 14px}
+  .tbl-wrap{padding:12px 14px}
+  .cta-btns{flex-direction:column;align-items:stretch}
+  .btn-p,.btn-s{text-align:center}
+  .site-foot{padding:18px 14px;flex-direction:column;text-align:center}
+  .foot-links{justify-content:center}
+  .author-block{flex-direction:column}
+  .post-meta{flex-direction:column;gap:8px;align-items:flex-start}
+}
+</style>
+</head>
+<body class="instructions" id="B">
+
+<!-- ══ TOGGLE BAR ════════════════════════════════════ -->
+<div class="tbar">
+  <span class="tbar-title">PayFWDs · Blog Template</span>
+  <div class="tbar-btns">
+    <button class="tbtn on" id="t-inst" onclick="mode('instructions')">① Instructions</button>
+    <button class="tbtn" id="t-brand" onclick="mode('branded')">② Branded</button>
+    <button class="tbtn" id="t-bw" onclick="mode('bw-content')">③ B&W</button>
+  </div>
+  <span class="tbar-note">For Kristen — content production reference</span>
+</div>
+
+<!-- ══ NAV ═══════════════════════════════════════════ -->
+<nav class="site-nav">
+  <div class="nav-logo">
+    <div class="nav-mark">P</div>
+    <span class="nav-name">PayFWDs</span>
+  </div>
+  <div class="nav-links">
+    <a href="#">Solutions</a>
+    <a href="#">Who We Serve</a>
+    <a href="#">Our Difference</a>
+    <a href="#">Learning Hub</a>
+    <a href="#" class="nav-cta">Schedule Demo</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ═══════════════════════════════════════════ -->
+<div class="post-hero">
+  <div class="hero-inner">
+
+    <!-- Instructions placeholder -->
+    <div class="hero-ph">
+      <div class="ann-label" style="display:flex;margin-bottom:10px"><div class="ann-num" style="background:#3b82f6">0</div>&nbsp;Page Header — Answer-First H1 + Author Meta</div>
+      <div style="margin-bottom:8px"><span class="hp-tag"></span><span class="hp-tag"></span><span class="hp-tag"></span></div>
+      <div class="hp-title wide"></div>
+      <div class="hp-title med"></div>
+      <div class="hp-deck w90"></div>
+      <div class="hp-deck w70"></div>
+      <div class="placeholder-block" style="margin-top:12px">
+        <div class="ph-label">H1 Options (pick one)</div>
+        <div class="ph-line w100"></div>
+        <div class="ph-line w80"></div>
+        <div class="ph-line w60"></div>
+        <div style="font-size:11px;color:#3b82f6;margin-top:6px">Rule: H1 must directly answer the primary keyword query. No preamble. This is what Google pulls for AI Overviews.</div>
+      </div>
+    </div>
+
+    <!-- Real content -->
+    <div class="hero-real">
+      <div class="breadcrumb">Learning Hub <span>→ HVAC Payroll</span></div>
+      <div class="post-tags">
+        <span class="ptag">HVAC</span>
+        <span class="ptag">Payroll Compliance</span>
+        <span class="ptag">Midwest</span>
+      </div>
+      <h1 class="post-title">Payroll for HVAC Contractors:<br><em>Midwest Compliance, Human Support.</em></h1>
+      <p class="post-deck">How Ohio, Indiana, and Kentucky HVAC companies eliminate manual entry, price jobs correctly, and get a real human on the phone when it matters.</p>
+      <div class="post-meta">
+        <div class="author-row">
+          <div class="avatar">LM</div>
+          <div>
+            <div class="author-name">Lily McDonogh, FPC</div>
+            <div class="author-role">Senior Payroll Consultant · PayFWDs</div>
+          </div>
+        </div>
+        <div class="post-date"><span>April 2026</span><span>·</span><span>7 min read</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ LAYOUT ════════════════════════════════════════ -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="col-side">
+    <div class="toc-card">
+      <div class="toc-head">In This Article</div>
+      <ul class="toc-ul">
+        <li><a href="#"><div class="toc-n">1</div>The HVAC Payroll Challenge</a></li>
+        <li><a href="#"><div class="toc-n">2</div>Fully Burdened Labor Rate</a></li>
+        <li><a href="#"><div class="toc-n">3</div>Multi-State Compliance</a></li>
+        <li><a href="#"><div class="toc-n">4</div>Tech Incentive Structure</a></li>
+        <li><a href="#"><div class="toc-n">5</div>What Makes PayFWDs Different</a></li>
+        <li><a href="#"><div class="toc-n">6</div>FAQs</a></li>
+      </ul>
+    </div>
+    <div class="side-cta">
+      <div class="sc-eye">Free Demo</div>
+      <div class="sc-h">See PayFWDs in Action</div>
+      <div class="sc-p">30-minute walkthrough for HVAC contractors. No commitment.</div>
+      <a href="#" class="sc-btn">Schedule a Demo →</a>
+    </div>
+    <div class="side-rev">
+      <div class="sr-head">Reviewed by</div>
+      <div class="sr-pic"></div>
+      <div class="sr-name">Lily McDonogh</div>
+      <div class="sr-role">Senior Payroll Consultant · FPC Certified · PayFWDs</div>
+      <div class="sr-cred">12 years in multi-state trade contractor compliance.</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="col-main">
+
+    <!-- ── BLOCK 1: Opening Answer ── -->
+    <div class="ann-label"><div class="ann-num">1</div>Opening Answer Block — ≤250 words · Answer the query immediately</div>
+    <div class="block">
+      <div class="blk-bar"><div class="blk-num">1</div><span>Opening Answer</span></div>
+      <div class="blk-body">
+        <div class="placeholder-block">
+          <div class="ph-label">Answer the primary keyword question in the first 2–3 sentences. No preamble.</div>
+          <div class="ph-line w100"></div><div class="ph-line w80"></div><div class="ph-line w100"></div><div class="ph-line w60"></div>
+          <div style="font-size:11px;color:#3b82f6;margin-top:8px">Target ≤250 words total. This is what gets pulled into AI Overviews. Border-left accent signals the lede paragraph.</div>
+        </div>
+        <div class="real-content">
+          <div class="lede">HVAC payroll is more complex than most platforms are built to handle — and most contractors find out when something goes wrong at 4pm on Thursday before payday.</div>
+          <p class="body-p">If your crews cross state lines, carry workers' comp at variable rates, earn SPIFFs and seasonal bonuses, and work surge schedules, you need a payroll system designed for that — not a general-purpose SaaS tool with a ticket queue.</p>
+          <p class="body-p">This guide covers the four things Midwest HVAC contractors need to get right: fully burdened labor rates, multi-state withholding, performance pay structure, and what a real support model looks like. Everything here comes from direct work with HVAC contractors across Ohio, Indiana, Kentucky, Illinois, and Michigan.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ann-note"><strong>Rule:</strong> First 250 words must directly answer the primary keyword query. No "in this article we will..." No preamble. The bordered lede is the sentence most likely to be cited in AI answers.</div>
+
+    <!-- ── BLOCK 2: Quote ── -->
+    <div class="ann-label"><div class="ann-num">2</div>Interviewee Quote — real words from Lily, not a paraphrase</div>
+    <div class="block qblock">
+      <div class="qinner">
+        <span class="qmark">"</span>
+        <div class="real-content">
+          <div class="qtext">The number one mistake I see HVAC contractors make is pricing jobs on base wage without accounting for burden. By the time we run the numbers, they're sometimes losing $8 to $12 per billable hour without knowing it.</div>
+        </div>
+        <div class="placeholder-block" style="background:rgba(255,255,255,.08);border-color:rgba(147,197,253,.4)">
+          <div class="ph-label" style="color:#93c5fd">Interview answer goes here</div>
+          <div class="ph-line w100" style="background:rgba(255,255,255,.15)"></div>
+          <div class="ph-line w80" style="background:rgba(255,255,255,.15)"></div>
+          <div class="ph-line w60" style="background:rgba(255,255,255,.15)"></div>
+          <div style="font-size:11px;color:#93c5fd;margin-top:6px">Ask Lily: "What's the most common payroll mistake HVAC contractors make — and what does it cost them?"</div>
+        </div>
+        <div class="qattr">
+          <div class="qavatar"></div>
+          <div>
+            <div class="qname">Lily McDonogh, FPC</div>
+            <div class="qrole">Senior Payroll Consultant · PayFWDs · 12 years in multi-state compliance</div>
+            <div class="qph">← Replace with real interview answer before publish. Do not paraphrase.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ann-note"><strong>Interview required:</strong> Her exact words go here — not a summary. This is the Semrush originality fix. Only Lily can say this. Populate before publish.</div>
+
+    <!-- ── BLOCK 3: Intent Questions ── -->
+    <div class="ann-label"><div class="ann-num">3</div>H2 Structure — each question = one section below it</div>
+    <div class="block">
+      <div class="blk-bar"><div class="blk-num">3</div><span>Key Intent Questions (H2 Anchors)</span></div>
+      <div class="intent-list">
+        <div class="intent-item">
+          <div class="int-icon">💰</div>
+          <div>
+            <div class="int-q">What is the fully burdened labor rate for HVAC technicians?</div>
+            <div class="int-why">Commercial intent · KD 22 · embed interactive calculator inside this section</div>
+          </div>
+        </div>
+        <div class="intent-item">
+          <div class="int-icon">🗺️</div>
+          <div>
+            <div class="int-q">How does multi-state payroll work for Midwest HVAC crews?</div>
+            <div class="int-why">OH/IN/KY/IL/MI reciprocity rules · embed state compliance table · AI citation target</div>
+          </div>
+        </div>
+        <div class="intent-item">
+          <div class="int-icon">⚡</div>
+          <div>
+            <div class="int-q">What's the best SPIFF structure for HVAC technicians?</div>
+            <div class="int-why">Performance pay hybrid model · embed SPIFF table · original data = information gain</div>
+          </div>
+        </div>
+        <div class="intent-item">
+          <div class="int-icon">📞</div>
+          <div>
+            <div class="int-q">What happens when payroll goes wrong — and who do you call?</div>
+            <div class="int-why">Service differentiator · links to /our-customer-support-model · conversion-focused</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ann-note"><strong>SEO instruction:</strong> Each question above becomes an H2. Write 150–250 words per section. Embed the relevant HTML component (calculator, state cards, SPIFF table) inside the matching section — not at the bottom of the page.</div>
+
+    <!-- ── BLOCK 4: Structured Data Table ── -->
+    <div class="ann-label"><div class="ann-num">4</div>Structured Data Table — AI engines cite tables verbatim</div>
+    <div class="block">
+      <div class="blk-bar"><div class="blk-num">4</div><span>Structured Data Table</span></div>
+      <div class="tbl-wrap">
+        <p class="body-p" style="margin-bottom:12px">Every Midwest state has different withholding requirements. Here's what HVAC contractors with cross-border crews need to know:</p>
+        <table class="data-tbl">
+          <thead><tr><th>State</th><th>Min. Wage</th><th>Income Tax</th><th>Reciprocity With</th><th>Local Tax</th></tr></thead>
+          <tbody>
+            <tr><td class="dh">Ohio</td><td>$10.45/hr</td><td>2.75–3.5%</td><td>KY, IN, PA, WV, MI</td><td>Yes — many cities</td></tr>
+            <tr><td class="dh">Indiana</td><td>$7.25/hr</td><td>3.05% flat</td><td>KY, OH, PA, MI, WI</td><td>Yes — all 92 counties</td></tr>
+            <tr><td class="dh">Kentucky</td><td>$7.25/hr</td><td>4.0% flat</td><td>IL, IN, MI, OH, VA, WI, WV</td><td>Yes — occupational</td></tr>
+            <tr><td class="dh">Illinois</td><td>$15.00/hr</td><td>4.95% flat</td><td>IA, KY, MI, WI</td><td>Chicago separate</td></tr>
+            <tr><td class="dh">Michigan</td><td>$10.56/hr</td><td>4.25% flat</td><td>IL, IN, KY, MN, OH, WI</td><td>22 cities levy</td></tr>
+          </tbody>
+        </table>
+        <div class="schema-tag">Schema: speakable + FAQPage JSON-LD on parent section</div>
+      </div>
+    </div>
+    <div class="ann-note"><strong>AI optimization:</strong> This table must be the most accurate, sourced data on the page. Link each state to its official DOL page. AI engines reproduce structured tables verbatim — highest ROI AEO element after FAQPage schema.</div>
+
+    <!-- ── BLOCK 5: Proprietary Content ── -->
+    <div class="ann-label"><div class="ann-num">5</div>Proprietary Content — the section that beats the originality flag</div>
+    <div class="block ublock">
+      <div class="blk-bar"><div class="blk-num">5</div><span>Non-Commodity / Proprietary</span></div>
+      <div class="ucontent">
+        <div class="ucallout">
+          <div class="uicon">📊</div>
+          <div>
+            <div class="u-label">Case Study Data</div>
+            <div class="u-text">A 4-person office team at an HVAC contractor was spending 40 hours every week on manual payroll entry. After switching to PayFWDs with guided onboarding, that time dropped to under one hour per payroll run.</div>
+            <div class="u-ph">← Add: client name + city if approved. If anonymous, add state + employee count.</div>
+          </div>
+        </div>
+        <div class="ucallout">
+          <div class="uicon">🎤</div>
+          <div>
+            <div class="u-label">Lily's Take (original insight from interview)</div>
+            <div class="real-content"><div class="u-text">When a new HVAC client comes in with multi-state crews, the first thing we fix is the withholding setup — not because it's broken, but because it's usually just wrong enough to create audit exposure two years later.</div></div>
+            <div class="placeholder-block">
+              <div class="ph-line w100"></div><div class="ph-line w80"></div>
+              <div style="font-size:11px;color:#3b82f6;margin-top:6px">Ask Lily: "When you onboard an HVAC company with cross-border crews, what's the first thing you fix?"</div>
+            </div>
+            <div class="u-ph">← This is the Semrush fix. Only Lily can say this. AI cannot replicate it.</div>
+          </div>
+        </div>
+        <div class="ucallout">
+          <div class="uicon">🔢</div>
+          <div>
+            <div class="u-label">PayFWDs Proof Points</div>
+            <div class="u-text">Our clients average 42% fewer tax filing errors in year one after switching. 97% client retention rate. 650+ companies across 49 states. Woven into context — not as a stat badge.</div>
+            <div class="u-ph">← Use these numbers in sentences, not bullet points. "Our clients average 42% fewer errors" is stronger than a graphic.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ann-note"><strong>Semrush originality rule:</strong> Every post needs at least one section that no other payroll company or AI can produce. Real client data, real employee quotes, or real operational specifics. Do not publish without this section populated.</div>
+
+    <!-- ── BLOCK 6: CTA ── -->
+    <div class="ann-label"><div class="ann-num">6</div>Mid-Post CTA — placed after proprietary section, before FAQs</div>
+    <div class="block ctablock">
+      <div class="ctainner">
+        <div class="cta-eye">PayFWDs · Midwest HVAC Specialists</div>
+        <div class="cta-h">Stop Managing Payroll.<br><em>Start Running Your Business.</em></div>
+        <div class="cta-p">See how HVAC contractors in OH, IN, and KY eliminate manual entry, stay compliant, and get a real human when it matters.</div>
+        <div class="cta-btns">
+          <a href="#" class="btn-p">Schedule a Demo</a>
+          <a href="#" class="btn-s">See How It Works</a>
+        </div>
+        <div class="cta-fine">No contract required · Setup in 2 weeks · Dedicated rep from day one</div>
+      </div>
+    </div>
+    <div class="ann-note"><strong>Placement:</strong> Always after block 5, before FAQs. Peak engagement point — reader has gotten value. Primary CTA = "Schedule a Demo." Secondary links to /our-difference or /our-customer-support-model.</div>
+
+    <!-- ── BLOCK 7: FAQ ── -->
+    <div class="ann-label"><div class="ann-num">7</div>FAQ Section — FAQPage JSON-LD required · 4–6 questions max</div>
+    <div class="block">
+      <div class="blk-bar"><div class="blk-num">7</div><span>FAQ Section</span></div>
+      <div class="faq-list">
+        <div class="faq-row">
+          <button class="faq-btn" onclick="faq(this)">What is the best payroll software for HVAC technicians?<span class="faq-arrow">▾</span></button>
+          <div class="faq-ans">The best payroll for HVAC combines job costing, multi-state withholding, and commission tracking — backed by a dedicated human who knows your account. National SaaS platforms don't handle prevailing wage or cross-border Midwest crews natively. PayFWDs was built for this.</div>
+        </div>
+        <div class="faq-row">
+          <button class="faq-btn" onclick="faq(this)">How do I calculate a fully burdened labor rate for HVAC?<span class="faq-arrow">▾</span></button>
+          <div class="faq-ans">Add base wages + FICA (7.65%) + workers' comp (4–12%) + benefits. Divide by annual billable hours. For a $28/hr tech with full benefits at 6% WC, the true rate is ~$38–40/hr. Price below that and you're losing margin on every ticket.</div>
+        </div>
+        <div class="faq-row">
+          <button class="faq-btn" onclick="faq(this)">Should HVAC technicians be W-2 or 1099?<span class="faq-arrow">▾</span></button>
+          <div class="faq-ans">Full-time techs who use company equipment, work set schedules, and take direction from a supervisor should be W-2. Misclassification is one of the most common and costly payroll errors in the trades — audit exposure and back-wage liability are significant.</div>
+        </div>
+        <div class="faq-row">
+          <button class="faq-btn" onclick="faq(this)">How does PayFWDs handle multi-state payroll for Midwest HVAC crews?<span class="faq-arrow">▾</span></button>
+          <div class="faq-ans">PayFWDs handles withholding automatically for OH, IN, KY, IL, and MI — including reciprocity agreements. Certified payroll for prevailing wage jobs comes out of the system, not a spreadsheet. Setup happens during guided onboarding.</div>
+        </div>
+        <div class="faq-row">
+          <button class="faq-btn" onclick="faq(this)">What does it cost to switch payroll providers mid-year?<span class="faq-arrow">▾</span></button>
+          <div class="faq-ans">Less than most expect. PayFWDs handles data migration and YTD balancing during onboarding. Most mid-year switches go live in 2–3 weeks. One HVAC client reclaimed 40 hours per week of manual entry after switching — the transition cost was trivial by comparison.</div>
+        </div>
+        <div class="schema-note">Dev: Add FAQPage JSON-LD to this section's parent. Each Q/A → Question + acceptedAnswer. Highest-ROI AEO element on the page — AI engines pull FAQ answers directly into responses.</div>
+      </div>
+    </div>
+    <div class="ann-note"><strong>Schema requirement:</strong> FAQPage JSON-LD is non-negotiable on every post. Max 6 questions. Answers under 150 words. Lily's name must appear as author in the Article schema wrapping the full post.</div>
+
+    <!-- ── BLOCK 8: Author + Links ── -->
+    <div class="ann-label"><div class="ann-num">8</div>Reviewed By + Internal Links — required on every post</div>
+    <div class="block">
+      <div class="blk-bar"><div class="blk-num">8</div><span>Author Bio + Internal Links</span></div>
+      <div class="blk-body">
+        <div class="author-block">
+          <div class="author-pic"></div>
+          <div>
+            <div class="author-n">Reviewed by Lily McDonogh, FPC</div>
+            <div class="author-t">Senior Payroll Consultant · PayFWDs · 12 years in multi-state compliance</div>
+            <div class="author-bio">Lily specializes in payroll compliance for multi-state businesses across the Midwest — HVAC, construction, and manufacturing. She has helped contractors eliminate manual processing errors and stay compliant across OH, IN, KY, IL, and MI.</div>
+          </div>
+        </div>
+        <div class="links-head">Related Resources</div>
+        <a href="#" class="int-link">→ Ohio Paycheck Calculator</a>
+        <a href="#" class="int-link">→ Indiana Paycheck Calculator</a>
+        <a href="#" class="int-link">→ How PayFWDs Supports HVAC Contractors</a>
+        <a href="#" class="int-link">→ Our Customer Support Model</a>
+        <a href="#" class="int-link">→ Payroll for Manufacturing Companies</a>
+      </div>
+    </div>
+    <div class="ann-note"><strong>Internal link rule:</strong> Every post links to /payroll, /hr-technology, one state calculator, one team member page, one related industry page. Person schema wraps the reviewer block. Lily's name links to her /our-team profile.</div>
+
+  </main>
+</div>
+
+<!-- ══ FOOTER ═════════════════════════════════════════ -->
+<footer class="site-foot">
+  <div class="foot-brand">▶ PayFWDs</div>
+  <div class="foot-meta">payfwds.com · (502) 916-6119 · Louisville, KY</div>
+  <div class="foot-links"><a href="#">Privacy</a><a href="#">Site Info</a></div>
+</footer>
+
+<script>
+function mode(m) {
+  document.getElementById('B').className = m;
+  ['t-inst','t-brand','t-bw'].forEach(id => document.getElementById(id).classList.remove('on'));
+  const map = {'instructions':'t-inst','branded':'t-brand','bw-content':'t-bw'};
+  document.getElementById(map[m]).classList.add('on');
+}
+function faq(btn) {
+  const ans = btn.nextElementSibling;
+  const was = btn.classList.contains('open');
+  document.querySelectorAll('.faq-btn.open').forEach(b=>{b.classList.remove('open');b.nextElementSibling.classList.remove('open')});
+  if(!was){btn.classList.add('open');ans.classList.add('open')}
+}
+</script>
+</body>
+</html>
